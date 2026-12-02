@@ -6,13 +6,11 @@
 
 ---
 
-## 1. System & Catalog Preview
+## 1. System & Health
 
 | Method | Path | Access | Status |
 |---|---|---|---|
 | `GET` | `/api/health` | Public | ✅ Implemented |
-| `GET` | `/api/products` | Public | ✅ Seeded Stub (Role 2 expands) |
-| `GET` | `/api/products/{id}` | Public | ✅ Seeded Stub (Role 2 expands) |
 
 ---
 
@@ -57,8 +55,34 @@
 
 ---
 
-## 5. Teammate Extension Endpoints (Contracted)
+## 5. Storefront, 3D Showcase, Squads & Trade-In — Role 2 (`✅ Implemented`)
 
-- **Role 2 (Storefront & Discovery):** `/api/products` (price/platform/PEGI/genre filters), `/api/products/compare`, `/api/wishlist`, `/api/products/{id}/reviews`.
-- **Role 3 (Checkout & Orders):** `/api/cart`, `/api/coupons/validate`, `/api/orders` (`COD`, `INSTAPAY`, `VODAFONE_CASH`), `/api/orders/{id}/timeline`, `/api/orders/{id}/invoice.pdf`.
-- **Role 4 (Admin BI & Analytics):** `/api/admin/bi/overview`, `/api/admin/bi/revenue-series`, `/api/admin/bi/low-stock`, `/api/admin/orders`, `/api/admin/returns`, `/api/admin/orders/export.csv`, `/api/recommendations`, `/api/admin/bi/search-gaps`.
+- `GET /api/products` & `GET /api/products/{product_id}` — Bilingual search (`search`), facets (`category`, `platform`, `condition`, `pegi`, `max_price`), sorting & live Serial Vault / Gamepad Lab trust badges
+- `GET /api/products/compare?ids=1,2` — Side-by-side 2-item comparison
+- `GET / POST / DELETE /api/wishlist` — Persistent user wishlist
+- `POST / GET /api/products/{product_id}/reviews` — Product reviews with `verified_purchase` detection
+- `GET / POST /api/squad-bundles`, `POST /api/squad-bundles/preview`, `GET /api/squad-bundles/{share_code}`, `POST /api/squad-bundles/{share_code}/slots/{slot}/claim` — Group split-cost bundles (`8% / 12% / 15%`)
+- `GET /api/trade-in/catalog`, `POST /api/trade-in/estimate`, `GET /api/trade-in/quotes/{quote_code}` — Instant EGP trade-in quotes with Gamepad Lab bonus & stolen-serial protection
+
+---
+
+## 6. Admin BI, Recommendations & Search-Gap Radar — Role 4 (`✅ Implemented`)
+
+| Method | Path | Role Required | Description |
+|---|---|---|---|
+| `GET` | `/api/admin/bi/overview` | `super_admin` / `inventory_manager` | GMV (EGP), order KPIs, breakdowns & top products |
+| `GET` | `/api/admin/bi/revenue-series` | `super_admin` / `inventory_manager` | Zero-filled daily revenue & order series |
+| `GET` | `/api/admin/bi/low-stock` | `super_admin` / `inventory_manager` | Products at/below threshold with severity (`OUT_OF_STOCK` / `CRITICAL` / `LOW`) |
+| `GET` | `/api/admin/orders` | `super_admin` / `inventory_manager` | Paginated, searchable orders with timelines |
+| `PATCH` | `/api/admin/orders/{order_id}` | `super_admin` / `inventory_manager` | Update order status, append timeline & audit event |
+| `GET` | `/api/admin/orders/export.csv` | `super_admin` / `inventory_manager` | UTF-8 BOM formula-safe CSV order export + audit log |
+| `GET` / `PATCH` | `/api/admin/returns` / `/{return_id}` | `super_admin` / `inventory_manager` | Review, approve, reject, or refund customer returns |
+| `GET` | `/api/admin/bi/search-gaps` | `super_admin` / `inventory_manager` | Missing-games demand radar from `search_gaps` |
+| `GET` | `/api/admin/bi/recommendation-logs` | `super_admin` / `inventory_manager` | Recommendation query telemetry & zero-result stats |
+| `POST` | `/api/recommendations` | Public (optional JWT) | Bilingual English/Arabic budget & genre recommendation engine |
+
+---
+
+## 7. Pending Contract — Role 3 (Checkout & Orders)
+
+- `/api/cart`, `/api/coupons/validate`, `/api/orders` (`COD`, `INSTAPAY`, `VODAFONE_CASH`), `/api/orders/{id}/timeline`, `/api/orders/{id}/invoice.pdf`.
