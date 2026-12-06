@@ -32,7 +32,7 @@ Every hardware event forms an append-only global ledger ordered by `id ASC`:
 
 ---
 
-## 3. Automated QA Suite (`18/18 Passed`)
+## 3. Automated Role 1 QA Suite (`18/18 Passed` — `52/52` Total Across Roles 1–4)
 
 | Suite | Cases | Coverage |
 |---|---|---|

@@ -4,17 +4,20 @@ PlayGrid EG (v2) follows a decoupled **Client–Server SPA + REST API** architec
 
 ```text
 React 18 + Vite + Tailwind CSS (SPA)
- ├── /store, /checkout, /admin/bi          (Roles 2, 3 & 4 Modules)
+ ├── /store, /squad-bundles, /trade-in      (Role 2: Storefront, 3D Viewer & Trade-In)
+ ├── /checkout, /orders, /orders/:orderId  (Role 3: Cart, Checkout & PDF/QR Invoices)
+ ├── /admin/bi                             (Role 4: Admin BI, Orders/Returns & Radar)
  ├── /vault/check, /vault/my-devices       (Role 1: Anti-Theft Serial Vault)
  ├── /gamepad-lab, /verify-cert/:code      (Role 1: Live Gamepad Lab)
- └── /admin/security                       (Role 1: Super Admin Integrity & Audit)
+ ├── /admin/security                       (Role 1: Super Admin Integrity & Audit)
+ └── /settings + StoreAssistant + 6-Lang   (Role 1: Localization & Guided Concierge)
         │
         ▼  REST / JSON + Bearer JWT (Vite /api Proxy)
 FastAPI Backend (/api/*)
  ├── app/core/      -> config, bcrypt + PyJWT, RBAC guards, audit logger
- ├── app/models/    -> user, vault, gamepad, commerce, advanced
- ├── app/services/  -> hash_chain, otp_service, gamepad_service
- └── app/routers/   -> auth, audit, vault, gamepad, products
+ ├── app/models/    -> user, vault, gamepad, commerce, storefront, squad_bundles, trade_in, advanced
+ ├── app/services/  -> hash_chain, otp_service, gamepad_service, catalog, squad, tradein, viewer3d, checkout, invoice, admin_bi
+ └── app/routers/   -> auth, audit, vault, gamepad, products, wishlist, viewer3d, squad_bundles, trade_in, cart, coupons, orders, admin_bi
 ```
 
 ---
@@ -62,5 +65,6 @@ erDiagram
 | `user.py` | `users`, `audit_logs` | **Role 1** (Implemented) |
 | `vault.py` | `console_vault_devices`, `vault_events`, `ownership_transfer_otps` | **Role 1** (Implemented) |
 | `gamepad.py` | `gamepad_certificates` | **Role 1** (Implemented) |
-| `commerce.py` | `products`, `wishlists`, `reviews`, `cart_items`, `coupons`, `orders`, `order_items`, `order_status_history`, `return_requests`, `search_gaps`, `recommendation_logs` | **Roles 2, 3 & 4** (Pre-provisioned) |
-| `advanced.py` | `swap_listings`, `swap_cycles`, `squad_checkouts`, `squad_contributions` | **Role 1** (Post-Wednesday Sprint) |
+| `commerce.py` | `products`, `wishlists`, `reviews`, `cart_items`, `coupons`, `orders`, `order_items`, `order_status_history`, `return_requests`, `search_gaps`, `recommendation_logs` | **Roles 2, 3 & 4** (Implemented) |
+| `storefront.py`, `squad_bundles.py`, `trade_in.py` | `product_trust_profiles`, `squad_bundles`, `squad_bundle_slots`, `trade_in_quotes` | **Role 2** (Implemented) |
+| `advanced.py` | `swap_listings`, `swap_cycles`, `squad_checkouts`, `squad_contributions` | **Role 1** (Next-Phase R&D) |

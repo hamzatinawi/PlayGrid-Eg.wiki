@@ -1,23 +1,22 @@
-# Team Onboarding & Git Workflow Guide
+# Team & Git Workflow Guide
 
-## 1. Golden Git Rules
-1. **Never push directly to `main`.**
-2. **Always branch off `dev`:**
-   - `feat/storefront-catalog` (Role 2 — Done)
-   - `feat/checkout-orders-pdf` (Role 3 — Pending)
-   - `feat/admin-bi-analytics` (Role 4 — Done)
-3. Open a **Pull Request into `dev`** using the built-in PR checklist once `pytest` (`49/49`) and `npm run build` pass.
+## 1. Repository Branching Model
+1. **Clean two-branch flow (`main` + `dev`):**
+   - `dev` — active integration branch where all Role 1–4 pull requests were verified (`52/52 pytest` + `vite build`).
+   - `main` — production/release branch synced from `dev` once all checks pass.
+   - Feature branches used during development (`feat/muhammed-role2-complete`, `feature/checkout-orders`, `feat/admin-bi-analytics`, etc.) were merged via PRs (`#3`, `#4`, `#6`, `#12`, `#13`, `#17`) and pruned.
+2. **For future Next-Phase tickets (`PG-105`, `PG-108`, `PG-109`):**
+   - Branch off `dev`, verify `pytest -v` (`52+` tests) and `npm run build`, and open a Pull Request into `dev` using `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ---
 
 ## 2. Windows PowerShell Local Setup
 
 ```powershell
-# Clone and switch to dev
+# Clone and switch to dev (or main)
 git clone https://github.com/hamzatinawi/PlayGrid-Eg.git
 cd PlayGrid-Eg
 git checkout dev
-git checkout -b feat/your-feature
 
 # Terminal 1: Backend (Port 8000)
 cd backend
@@ -41,10 +40,10 @@ npm run dev
 
 | Role | Backend Files | Frontend Folder |
 |---|---|---|
-| **Role 1 (Lead)** | `auth.py`, `audit.py`, `vault.py`, `gamepad.py` | `components/`, `context/`, `i18n/`, `modules/auth/`, `vault/`, `gamepad/`, `security/`, `settings/` |
-| **Role 2** | `products.py`, `wishlist.py`, `squad_bundles.py`, `trade_in.py`, `viewer3d.py` | `modules/storefront/` |
-| **Role 3** | `cart.py`, `orders.py`, `coupons.py` | `modules/checkout/` |
-| **Role 4** | `admin_bi.py`, `admin_bi_service.py`, `schemas/admin_bi.py`, `seed_admin_bi_demo.py` | `modules/admin_bi/` |
+| **Role 1 (Hamza — Lead)** | `auth.py`, `audit.py`, `vault.py`, `gamepad.py` | `components/`, `context/AuthContext`, `SettingsContext`, `i18n/`, `modules/auth/`, `vault/`, `gamepad/`, `security/`, `settings/` |
+| **Role 2 (Muhammed)** | `products.py`, `wishlist.py`, `squad_bundles.py`, `trade_in.py`, `viewer3d.py` | `modules/storefront/` |
+| **Role 3 (Lotfi)** | `cart.py`, `coupons.py`, `orders.py`, `checkout_service.py`, `invoice_service.py` | `context/CartContext.jsx`, `modules/checkout/` |
+| **Role 4 (Hazem)** | `admin_bi.py`, `admin_bi_service.py`, `schemas/admin_bi.py`, `seed_admin_bi_demo.py` | `modules/admin_bi/` |
 
 ---
 

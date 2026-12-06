@@ -83,6 +83,16 @@
 
 ---
 
-## 7. Pending Contract — Role 3 (Checkout & Orders)
+## 7. Checkout, Coupons, Orders & PDF/QR Invoices — Role 3 (`✅ Implemented`)
 
-- `/api/cart`, `/api/coupons/validate`, `/api/orders` (`COD`, `INSTAPAY`, `VODAFONE_CASH`), `/api/orders/{id}/timeline`, `/api/orders/{id}/invoice.pdf`.
+| Method | Path | Role Required | Description |
+|---|---|---|---|
+| `GET` | `/api/cart` | Authenticated | Fetch persistent cart with `total_items` & `subtotal_egp` |
+| `POST` | `/api/cart` (alias `/api/cart/items`) | Authenticated | Add/increment item with live `stock_qty` validation |
+| `PATCH` | `/api/cart/{item_id}` (alias `/api/cart/items/{item_id}`) | Authenticated | Update quantity (`0` removes item) with stock guard |
+| `DELETE` | `/api/cart/{item_id}` / `/api/cart` | Authenticated | Remove item or clear cart |
+| `POST` | `/api/coupons/validate` | Authenticated | Validate promo code (`PLAY10`, `CAIRO250`) & compute discount |
+| `POST` | `/api/orders` | Authenticated | Atomic checkout (`COD`, `INSTAPAY`, `VODAFONE_CASH`), stock deduction & `PLACED` timeline event |
+| `GET` | `/api/orders/my` | Authenticated | List caller's orders sorted newest first |
+| `GET` | `/api/orders/{order_id}/timeline` | Owner / Staff | Full order details & chronological `OrderStatusEvent` timeline |
+| `GET` | `/api/orders/{order_id}/invoice.pdf` | Owner / Staff | Download branded EGP PDF receipt with embedded verification QR code |

@@ -1,6 +1,6 @@
 # Next Phase Roadmap — Always-On Cloud Hosting & Mobile-First Simplicity
 
-Following the completion of Roles 1, 2, and 4 on `dev`, the next engineering phase focuses on making **PlayGrid EG** publicly accessible 24/7 and effortless to use from any smartphone.
+Following the completion of all four core modules (**Roles 1–4**) on `dev` and `main` (`52/52 pytest` passing), the next engineering phase focuses on making **PlayGrid EG** publicly accessible 24/7 and effortless to use from any smartphone.
 
 ---
 
@@ -29,6 +29,5 @@ Following the completion of Roles 1, 2, and 4 on `dev`, the next engineering pha
 
 ---
 
-## 3. Remaining Core & R&D Items
-- **Role 3 Completion (`feat/checkout-orders-pdf`):** Persistent cart, coupons, COD/InstaPay/Vodafone Cash checkout, order timeline, and QR PDF invoices.
-- **Phase 3 R&D (`PG-105`):** Multi-Way Graph Game Swap Engine (`2 <= k <= 4` cycle matching).
+## 3. Phase 3 R&D
+- **Multi-Way Graph Game Swap Engine (`PG-105`):** Bounded DFS elementary cycle matching ($2 \le k \le 4$) and distributed confirmation state machine on top of `swap_listings` & `swap_cycles`. See [[Multi-Way Graph Swap Spec|Multi-Way-Graph-Swap-Spec]].
