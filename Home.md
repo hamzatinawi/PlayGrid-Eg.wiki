@@ -2,6 +2,9 @@
 
 Welcome to the official engineering Wiki for **PlayGrid EG (`v2.0.0`)** — a **Nile University Senior Graduation Project (GP1 Final Release)** evaluated by **Dr. Ahmed El Nokrashy** and Course Coordinator **Dr. Noha Gamal El-din**.
 
+> **Live 24/7 Production App (Railway Cloud):** **[https://playgrid-eg-nu.up.railway.app/](https://playgrid-eg-nu.up.railway.app/)**  
+> Open on any mobile phone or desktop browser — use **1-Click Demo Quick-Login** on `/login` for instant Customer or Super Admin evaluation.
+
 Built with **React 18 (Vite + Tailwind CSS)**, **FastAPI**, and **SQLAlchemy** (SQLite locally + PostgreSQL-ready for 24/7 cloud deployment).
 
 ---
